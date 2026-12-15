@@ -11,24 +11,23 @@ collé au début de chaque conversation ChatGPT)
 
 ---
 
-## Entrée 1 - AAAA-MM-JJ - Titre court (auteur : A ou B)
+## Entrée 1 - AAAA-MM-JJ - Comprendre le personnage(auteur;Olga GBEDJI)
 
-- **Objectif** : ce que je voulais obtenir
-- **Prompt** (copier le prompt exact) :
-  ```
-  ...
-  ```
-- **Résultat** : ce que l'IA a produit (résumé, fichiers modifiés)
-- **Gardé / rejeté** : ce que j'ai accepté, ce que j'ai refusé, et pourquoi
-- **Vérifié** : comment j'ai vérifié (assert, partie jouée, débogueur...)
-- **Appris** : ce que j'ai compris grâce à cet échange
+- **Objectif** : comprendre la classe abstraite Personnage fournie avant de coder les classes enfants
+- **Prompt** : « tu peux m'expliquer personnage.py ? » + fichier personnage.py joint
+- **Résultat** : explication bloc par bloc (ABC, attributs protégés, getters, max/min pour borner les PV, réutilisation de soigner(), méthode abstraite, __str__)
+- **Gardé / rejeté** :
+- **Vérifié** :from personnage import Personnage 
+bob = Personnage("Bob", 10)
+- **Appris** : Mon personnage Bob ne se crée pas car le décorateur @abstractmethod sur la fonction attaquer() bloque la création de l'objet. Même si j'enlevais @abstractmethod, ça ne marcherait quand même pas : Bob serait créé, mais le jeu planterait pendant un combat, car la fonction attaquer() de Personnage est vide. »
+
 
 ---
 
-## Entrée 2 - AAAA-MM-JJ - Codé sans IA : ...
+## Entrée 2 - AAAA-MM-JJ - Codé sans IA : codage (auteur:Olga GBEDJI) ...
 
-- **Ce que j'ai codé moi-même** :
-- **Difficulté rencontrée et comment je l'ai résolue** :
+- **Ce que j'ai codé moi-même** : guerrier.py,monstre.py et archer.py et magicien.py.
+- **Difficulté rencontrée et comment je l'ai résolue** : j'ai eu plusieurs erreures et des problèmes de compréhension, je les aient résolue en suivant le terminal et d'autre part en commensant par écrire l'algorythme avant de coder
 
 ---
 

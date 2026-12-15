@@ -1,6 +1,8 @@
 """Tests : lancer « python tests.py ». À compléter avec VOS propres tests (au moins un par classe)."""
 from guerrier import Guerrier
 from magicien import Magicien
+from archer import Archer 
+from monstre import Monstre
 
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
@@ -25,6 +27,20 @@ if merlin.attaquer() != 2:     # plus assez de mana : coup de bâton
 merlin.boire_potion()
 if merlin.get_mana() != 12:
     print("KO")
+
+# Test Archer 1 : sans flèche, coup de dague = 2 dégâts
+print("avec Robin")
+robin = Archer("Robin", 40, 0.85, 0)
+if robin.attaquer() != 2:
+    print("KO archer sans flèche")
+    
+print("avec le gobelin")
+# Test Monstre 1 : les dégâts restent entre 1 et 4
+gobelin = Monstre("Gobelin", 10, 1, 4)
+for i in range(100):
+    degats = gobelin.attaquer()
+    if degats < 1 or degats > 4:
+        print("KO dégâts du gobelin hors limites :", degats)
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
 # ...

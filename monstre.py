@@ -7,17 +7,19 @@ class Monstre(Personnage):
     """Un monstre inflige des dégâts aléatoires entre degats_min et degats_max."""
 
     def __init__(self, nom: str, pv: int, degats_min: int, degats_max: int) -> None:
-        # À COMPLÉTER
-        pass
+        super().__init__(nom,pv)
+        self._degats_min: int = degats_min
+        self._degats_max: int = degats_max
+    
 
     def get_degats_max(self) -> int:
-        # À COMPLÉTER
-        pass
+        return self._degat_max
+        
 
     def attaquer(self) -> int:
+        attaque_reel = random.randint(self._degats_min,self._degats_max)
+        return attaque_reel
         # À COMPLÉTER : un nombre entier au hasard entre degats_min et degats_max -> random.randint(a, b)
-        pass
-
 
 # Le bestiaire : symbole sur la carte -> (nom, PV, dégâts min, dégâts max)
 BESTIAIRE: dict[str, tuple[str, int, int, int]] = {
