@@ -3,6 +3,7 @@ from guerrier import Guerrier
 from magicien import Magicien
 from archer import Archer 
 from monstre import Monstre
+from magicien import Magicien
 
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
@@ -41,6 +42,14 @@ for i in range(100):
     degats = gobelin.attaquer()
     if degats < 1 or degats > 4:
         print("KO dégâts du gobelin hors limites :", degats)
+
+print("avec Merlin")
+# Test Magicien 1 : la boule de feu fait 12 dégâts et coûte 5 de mana
+merlin = Magicien("Merlin", 30, 40)
+if merlin.attaquer() != 12:
+    print("KO boule de feu")
+if merlin.get_mana() != 35:
+    print("KO mana après boule de feu")
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
 # ...
