@@ -13,7 +13,7 @@ class Monstre(Personnage):
     
 
     def get_degats_max(self) -> int:
-        return self._degat_max
+        return self._degats_max
         
 
     def attaquer(self) -> int:
