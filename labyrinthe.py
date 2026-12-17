@@ -82,18 +82,35 @@ class Labyrinthe:
         # À COMPLÉTER. Exemple d'utilisation de colorama :
         #     print(Fore.RED + "G" + Style.RESET_ALL)       # G en rouge, puis retour à la normale
         # Astuce : construire chaque ligne dans une chaîne de caractères (str), puis l'afficher avec print.
-        from colorama import Fore, Style, just_fix_windows_console
-        just_fix_windows_console() 
-        print(Fore.RED + "G" + Style.RESET_ALL) # G en rouge, puis retour à la normal
-        print(Fore.RED + "K" + Style.RESET_ALL)
-        print(Fore.RED + "D" + Style.RESET_ALL)
-        print(Fore.GREEN + "Guerrier" + Style.RESET_ALL)
-        print(Fore.GREEN + "Archer" + Style.RESET_ALL)
-        print(Fore.GREEN + "Magicien" + Style.RESET_ALL)
+        for l in range(len(self._grille)):
+            ligne_texte = " "
+            for c in range(len(self._grille[l])):
+                case = self._grille[l][c]
+                if (l, c) == position_heros:
+                    ligne_texte = ligne_texte + Fore.GREEN + "@" + Style.RESET_ALL
+                elif case in "GKD":
+                    ligne_texte = ligne_texte + Fore.RED + case + Style.RESET_ALL
+                elif case == POTION:
+                    ligne_texte = ligne_texte + Fore.CYAN + case + Style.RESET_ALL
+                elif case == SORTIE:
+                    ligne_texte = ligne_texte + Fore.YELLOW + case + Style.RESET_ALL
+                else:
+                    ligne_texte = ligne_texte + case
+            print(ligne_texte)
 
     # ---------------- Jalon 2 ----------------
 
     def voisins(self, position: tuple[int, int]) -> list[tuple[int, int]]:
         """Les cases voisines (nord, sud, ouest, est) qui ne sont pas des murs."""
-        # À COMPLÉTER au jalon 2
-        pass
+        l,c = position
+        voisins = []
+        if self.get_case(l-1,c) != MUR:
+            voisins.append((l-1,c))
+        if self.get_case(l+1,c) != MUR:
+            voisins.append((l+1,c))
+        if self.get_case(l,c-1) != MUR:
+            voisins.append((l,c-1))
+        if self.get_case(l,c+1) != MUR:
+            voisins.append((l,c+1))
+        return voisins
+  

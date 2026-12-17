@@ -20,29 +20,73 @@ class Agent:
         Étape 6 : les cases dont le symbole est dans `eviter` sont traitées comme des murs."""
         racine = Noeud(self._labyrinthe.get_depart())
         deja_dans_arbre: list[tuple[int, int]] = [racine.get_position()]
-        file: list[Noeud] = [racine]          # la file du TD9-10 : enfiler = append, défiler = pop(0)
+        file: list[Noeud] = [racine]
+        while len(file) > 0:
+            noeud = file.pop(0)
+            for voisin in self._labyrinthe.voisins(noeud.get_position()):
+                if voisin not in deja_dans_arbre:
+                    enfant = Noeud(voisin, noeud)
+                    noeud.ajouter_enfant(enfant)
+                    deja_dans_arbre.append(voisin)
+                    file.append(enfant)
+        return racine# la file du TD9-10 : enfiler = append, défiler = pop(0)
         # À COMPLÉTER
-        return racine
-
+        
+        
     def chercher_sortie(self, racine: Noeud) -> Noeud | None:
         """Parcours en largeur de l'arbre, comme affichage_largeur() au TD9-10, mais au lieu d'afficher
         chaque nœud, on s'arrête au premier nœud qui est sur la SORTIE et on le retourne.
         None si la sortie n'est pas dans l'arbre."""
-        # À COMPLÉTER
-        pass
+        file: list[Noeud] = [racine]
+        while len(file) > 0:
+            noeud = file.pop(0)
+            l, c = noeud.get_position()
+            if self._labyrinthe.get_case(l, c) == SORTIE:
+                return noeud
+            for enfant in noeud.get_enfants():
+                file.append(enfant)
+        return None
 
     def plus_court_chemin(self) -> list[tuple[int, int]]:
         """Construit l'arbre, cherche le nœud de la sortie, puis remonte de parent en parent
         jusqu'à la racine. Retourne la liste des positions, du départ à la sortie ([] si pas de chemin)."""
-        # À COMPLÉTER
-        return []
+        racine = self.construire_arbre()
+        sortie = self.chercher_sortie(racine)
+        if sortie is None:
+            return []
+        chemin: list[tuple[int, int]] = []
+        noeud = sortie
+        while noeud is not None:
+            chemin.insert(0, noeud.get_position())
+            noeud = noeud.get_parent()
+        if len(chemin) - 1 != sortie.profondeur():
+            print("Attention : la longueur du chemin ne correspond pas à la profondeur !")
+        return chemin 
 
     def suivre(self, chemin: list[tuple[int, int]], pause: float = 0.2) -> None:
         """Joue le chemin pour de vrai, case par case, avec entrer_case() (les mêmes règles que le joueur),
         en affichant toute la carte à chaque pas (time.sleep(pause) pour avoir le temps de voir).
         S'arrête si le héros meurt ou atteint la sortie."""
-        # À COMPLÉTER
-        pass
+        if len(chemin) == 0:
+            print("Aucun chemin vers la sortie : l'agent reste à l'abri.")
+            return
+        position = chemin[0]
+        self._labyrinthe.afficher(position)
+        print(self._heros)
+        for i in range(1, len(chemin)):
+            prochaine = chemin[i]
+            if entrer_case(self._heros, self._labyrinthe, prochaine):
+                position = prochaine
+            self._labyrinthe.afficher(position)
+            print(self._heros)
+            time.sleep(pause)
+            if not self._heros.est_vivant():
+                print("GAME OVER : l'agent est mort.")
+                return
+            if self._labyrinthe.get_case(position[0], position[1]) == SORTIE:
+                print("VICTOIRE ! L'agent s'est échappé.")
+                return    
+      
 
     # ---------------- Étape 6 : le chemin sûr ----------------
 
@@ -51,13 +95,10 @@ class Agent:
         Le guerrier frappe en premier : il lui faut tours = math.ceil(pv_du_monstre / force) coups,
         donc le monstre riposte (tours - 1) fois, de (degats_max - armure) à chaque fois (jamais négatif).
         Exemple : contre un Dragon -> 35."""
-        monstre = creer_monstre(symbole)
-        # À COMPLÉTER
-        pass
+    pass
 
     def pv_au_pire(self, chemin: list[tuple[int, int]]) -> int:
         """PV restants à la sortie si on suit ce chemin « au pire » :
         un monstre enlève ses pertes au pire, une potion rend 15 PV (sans dépasser le maximum).
         Retourne 0 si le guerrier meurt en route."""
-        # À COMPLÉTER
-        pass
+    pass
