@@ -1,6 +1,6 @@
 # Journal d'utilisation de l'IA (prompt log) - L'Évasion du Donjon
 
-Binôme : Olga GBEDJI- Prénom NOM (B)
+Binôme : Olga GBEDJI
 Outil(s) d'IA utilisé(s) : Claude
 **AGENTS.md donné à l'IA (OBLIGATOIRE)** : j'ai envoyer le fichier à claude et il l'a lu directement et à poser des limites à ce qu'il pouvait faire ou pas
 
