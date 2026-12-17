@@ -73,7 +73,7 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
 
     # 5. sorti de la boucle : le héros est mort
     print("GAME OVER")
-    # À COMPLÉTER
+    
 
 
 def main() -> None:
