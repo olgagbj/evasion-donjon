@@ -46,7 +46,7 @@ bob = Personnage("Bob", 10)
 
 ## Bilan du jalon 2 (fin du TD13-14)
 ## Entrée 5 - 2026-12-16 - agent.py : arbre des chemins et chemin sûr (auteur : moi, seul)
-- **Objectif** : coder construire_arbre, chercher_sortie, plus_court_chemin, suivre, pertes_au_pire, pv_au_pire et le paramètre a_eviter
+- **Objectif** : coder construire_arbre, chercher_sortie, plus_court_chemin, suivre
 - **Prompt** : Aide moi à le faire, je suis tres perdu dans la copréhension des noeuds et parents
 - **Résultat** : l'IA m'a donné les méthodes une par une (elle a refusé de faire tout le fichier d'un coup, à cause d'AGENTS.md), chacune avec une explication en texte. J'ai demandé pourquoi on utilise des Noeud plutôt que des positions (pour garder le parent et remonter le chemin). Les choix 3 et 4 du menu de main.py ne sont pas faits.
 - **Gardé / rejeté** Le code proposé:
